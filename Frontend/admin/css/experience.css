@@ -1,255 +1,200 @@
 /* ==============================
         MAIN
 ============================== */
-
-.experience-main{
-
-    margin-left:280px;
-    padding:35px;
-    min-height:100vh;
-    background:#F8F5F2;
-
+.experience-main {
+    margin-left: 280px;
+    padding: 35px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f6ff 100%);
 }
-
 
 /* ==============================
         CARD
 ============================== */
-
-.experience-card{
-
-    background:#FFFCF8;
-    border-radius:18px;
-    padding:30px;
-    margin-bottom:30px;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-    border:1px solid #E7DDD5;
-
+.experience-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(70, 130, 180, 0.08);
+    border: 1px solid rgba(184, 224, 242, 0.5);
 }
 
-.experience-card h2{
-
-    font-size:30px;
-    margin-bottom:30px;
-    color:#4E342E;
-
+.experience-card h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #1a3a52;
 }
-
 
 /* ==============================
         LABEL
 ============================== */
-
-.experience-card label{
-
-    display:block;
-    margin-bottom:8px;
-    margin-top:18px;
-    font-weight:600;
-    color:#5D4037;
-
+.experience-card label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    font-weight: 600;
+    color: #1a3a52;
 }
-
 
 /* ==============================
         INPUT
 ============================== */
-
 .experience-card input,
-.experience-card textarea{
-
-    width:100%;
-    padding:14px 16px;
-    border:1px solid #D7CCC8;
-    border-radius:10px;
-    font-size:15px;
-    outline:none;
-    margin-bottom:20px;
-    background:#FFFFFF;
-    color:#4E342E;
-
+.experience-card textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid rgba(184, 224, 242, 0.5);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 20px;
+    background: rgba(240, 249, 255, 0.8);
+    color: #1a3a52;
+    transition: all 0.3s ease;
 }
 
 .experience-card input:focus,
-.experience-card textarea:focus{
-
-    border-color:#8B5E3C;
-    box-shadow:0 0 0 3px rgba(139,94,60,.15);
-
+.experience-card textarea:focus {
+    border-color: #4682B4;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 4px rgba(70, 130, 180, 0.15);
 }
-
 
 /* ==============================
         GRID
 ============================== */
-
-.experience-grid{
-
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:20px;
-
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
-
 
 /* ==============================
         BUTTON
 ============================== */
-
-.experience-button{
-
-    display:flex;
-    gap:15px;
-    margin-top:20px;
-
+.experience-button {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
 }
 
-.experience-button button{
-
-    padding:13px 24px;
-    border:none;
-    border-radius:10px;
-    color:white;
-    background:#8B5E3C;
-    cursor:pointer;
-    font-size:15px;
-    transition:.3s;
-
+.experience-button button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(135deg, #4682B4, #87CEEB);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+    box-shadow: 0 4px 10px rgba(70, 130, 180, 0.2);
 }
 
-.experience-button button:hover{
-
-    background:#6F4E37;
-
+.experience-button button:hover {
+    background: linear-gradient(135deg, #1e90ff, #4682B4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 130, 180, 0.3);
 }
 
-.reset-btn{
-
-    background:#8D6E63 !important;
-
+.reset-btn {
+    background: rgba(240, 249, 255, 0.8) !important;
+    color: #4682B4 !important;
+    border: 2px solid rgba(184, 224, 242, 0.8) !important;
+    box-shadow: none !important;
 }
 
-.reset-btn:hover{
-
-    background:#6D4C41 !important;
-
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #1e90ff !important;
+    border-color: #1e90ff !important;
 }
-
 
 /* ==============================
         TABLE
 ============================== */
-
-table{
-
-    width:100%;
-    border-collapse:collapse;
-
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-thead{
-
-    background:#8B5E3C;
-    color:white;
-
+thead {
+    background: linear-gradient(135deg, #4682B4, #87CEEB);
+    color: white;
 }
 
-thead th{
-
-    padding:15px;
-    text-align:left;
-
+thead th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
 }
 
-tbody td{
-
-    padding:15px;
-    border-bottom:1px solid #E7DDD5;
-    color:#4E342E;
-
+tbody td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(184, 224, 242, 0.5);
+    color: #2c5f7f;
 }
 
-tbody tr:hover{
-
-    background:#F3E9E1;
-
+tbody tr:hover {
+    background: rgba(240, 249, 255, 0.6);
 }
-
 
 /* ==============================
         ACTION BUTTON
 ============================== */
-
-.action{
-
-    display:flex;
-    gap:10px;
-
+.action {
+    display: flex;
+    gap: 10px;
 }
 
-.edit{
-
-    background:#A47551;
-    color:white;
-    border:none;
-    padding:8px 12px;
-    border-radius:8px;
-    cursor:pointer;
-    transition:.3s;
-
+.edit {
+    background: #4682B4;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 13px;
 }
 
-.edit:hover{
-
-    background:#8B5E3C;
-
+.edit:hover {
+    background: #1e90ff;
 }
 
-.delete{
-
-    background:#8D6E63;
-    color:white;
-    border:none;
-    padding:8px 12px;
-    border-radius:8px;
-    cursor:pointer;
-    transition:.3s;
-
+.delete {
+    background: #ef4444; /* Merah soft untuk aksi hapus (standar UX) */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 13px;
 }
 
-.delete:hover{
-
-    background:#6D4C41;
-
+.delete:hover {
+    background: #dc2626;
 }
-
 
 /* ==============================
         RESPONSIVE
 ============================== */
-
-@media(max-width:900px){
-
-    .experience-main{
-
-        margin-left:90px;
-
+@media(max-width:900px) {
+    .experience-main {
+        margin-left: 90px;
     }
-
-    .experience-grid{
-
-        grid-template-columns:1fr;
-
+    .experience-grid {
+        grid-template-columns: 1fr;
     }
-
 }
 
-@media(max-width:768px){
-
-    .experience-button{
-
-        flex-direction:column;
-
+@media(max-width:768px) {
+    .experience-button {
+        flex-direction: column;
     }
-
 }

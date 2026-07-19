@@ -3,41 +3,21 @@ from model import Database
 
 dashboard_bp = Blueprint('dashboard', __name__)
 
-@dashboard_bp.route('/admin/dashboard', methods=['GET'])
-def dashboard():
-
+@dashboard_bp.route('/dashboard', methods=['GET'])
+def get_dashboard_stats():
+    db = Database()
     try:
-
-        db = Database()
-
-        profile = db.execute_query(
-            "SELECT COUNT(*) AS total FROM profile",
-            fetch=True
-        )
-
-        skills = db.execute_query(
-            "SELECT COUNT(*) AS total FROM skills",
-            fetch=True
-        )
-
-        experiences = db.execute_query(
-            "SELECT COUNT(*) AS total FROM experiences",
-            fetch=True
-        )
-
-        projects = db.execute_query(
-            "SELECT COUNT(*) AS total FROM projects",
-            fetch=True
-        )
+        # Hitung jumlah data di masing-masing tabel untuk user_id = 1
+        exp_count = db.execute_query("SELECT COUNT(*) as count FROM experiences WHERE user_id = 1", fetch=True)
+        pro_count = db.execute_query("SELECT COUNT(*) as count FROM projects WHERE user_id = 1", fetch=True)
+        skill_count = db.execute_query("SELECT COUNT(*) as count FROM skills WHERE user_id = 1", fetch=True)
 
         return jsonify({
-            "profile": profile[0]["total"],
-            "skills": skills[0]["total"],
-            "experiences": experiences[0]["total"],
-            "projects": projects[0]["total"]
+            "experiences": exp_count[0]['count'] if exp_count else 0,
+            "projects": pro_count[0]['count'] if pro_count else 0,
+            "skills": skill_count[0]['count'] if skill_count else 0
         })
-
     except Exception as e:
-        return jsonify({
-            "error": str(e)
-        }), 500
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()

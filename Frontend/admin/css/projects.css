@@ -1,176 +1,195 @@
 /* =========================
     MAIN
 ========================= */
-
-.main{
-    margin-left:280px;
-    padding:35px;
-    background:#F4EFE7;
-    min-height:100vh;
+.main {
+    margin-left: 280px;
+    padding: 35px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f6ff 100%);
+    min-height: 100vh;
 }
 
 /* =========================
     CARD
 ========================= */
-
-.card{
-    background:#FFFDF9;
-    border-radius:18px;
-    padding:35px;
-    margin-bottom:30px;
-    box-shadow:0 8px 20px rgba(95,75,56,.12);
-    display:block;
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(70, 130, 180, 0.08);
+    display: block;
+    border: 1px solid rgba(184, 224, 242, 0.5);
 }
 
-.card h2{
-    color:#5C4033;
-    margin-bottom:25px;
+.card h2 {
+    color: #1a3a52;
+    margin-bottom: 25px;
 }
+
+
+.card img {
+    width: 70%;
+    height: 100px; 
+    object-fit: contain; 
+    border-radius: 12px;
+    margin-bottom: 20px;
+    background: #f0f9ff; 
+}
+
 
 /* =========================
     FORM
 ========================= */
-
-.form-group{
-    margin-bottom:22px;
+.form-group {
+    margin-bottom: 22px;
 }
 
-.form-group label{
-    display:block;
-    font-weight:600;
-    margin-bottom:8px;
-    color:#5C4033;
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a3a52;
 }
 
 .form-group input,
-.form-group textarea{
-    width:100%;
-    padding:13px 15px;
-    border:1px solid #D8C3A5;
-    border-radius:10px;
-    background:#FFFDF9;
-    color:#5C4033;
-    transition:.3s;
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid rgba(184, 224, 242, 0.5);
+    border-radius: 10px;
+    background: rgba(240, 249, 255, 0.8);
+    color: #1a3a52;
+    transition: .3s;
 }
 
 .form-group input:focus,
-.form-group textarea:focus{
-    outline:none;
-    border-color:#8B5E3C;
-    box-shadow:0 0 0 3px rgba(139,94,60,.15);
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4682B4;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 4px rgba(70, 130, 180, 0.15);
 }
 
-.preview{
-    margin-top:10px;
-    width:180px;
-    border-radius:10px;
-    display:block;
-    border:3px solid #D8C3A5;
+.preview {
+    margin-top: 10px;
+    width: 180px;
+    border-radius: 10px;
+    display: block;
+    border: 3px solid rgba(184, 224, 242, 0.8);
 }
 
 /* =========================
     BUTTON
 ========================= */
-
-.button-group{
-    margin-top:25px;
-    display:flex;
-    gap:15px;
+.button-group {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
 }
 
-.button-group button{
-    padding:12px 24px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    color:#fff;
-    background:#8B5E3C;
-    font-weight:600;
-    transition:.3s;
+.button-group button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #4682B4, #87CEEB);
+    font-weight: 600;
+    transition: .3s;
+    box-shadow: 0 4px 10px rgba(70, 130, 180, 0.2);
 }
 
-.button-group button:hover{
-    background:#6F4E37;
+.button-group button:hover {
+    background: linear-gradient(135deg, #1e90ff, #4682B4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 130, 180, 0.3);
 }
 
-.cancel{
-    background:#A1887F;
+.cancel {
+    background: rgba(240, 249, 255, 0.8) !important;
+    color: #4682B4 !important;
+    border: 2px solid rgba(184, 224, 242, 0.8) !important;
+    box-shadow: none !important;
 }
 
-.cancel:hover{
-    background:#8D6E63;
+.cancel:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #1e90ff !important;
+    border-color: #1e90ff !important;
 }
 
 /* =========================
     TABLE
 ========================= */
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-    border:1px solid #D8C3A5;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid rgba(184, 224, 242, 0.5);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-thead th{
-    background:#8B5E3C;
-    color:#fff;
-    padding:15px;
-    text-align:center;
-    font-weight:600;
+thead th {
+    background: linear-gradient(135deg, #4682B4, #87CEEB);
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
 }
 
-tbody td{
-    padding:15px;
-    border:1px solid #E5D6C6;
-    text-align:center;
-    vertical-align:middle;
-    word-break:break-word;
-    color:#5C4033;
+tbody td {
+    padding: 15px;
+    border: 1px solid rgba(184, 224, 242, 0.5);
+    text-align: center;
+    vertical-align: middle;
+    word-break: break-word;
+    color: #2c5f7f;
 }
 
-tbody tr:nth-child(even){
-    background:#F8F3EE;
+tbody tr:nth-child(even) {
+    background: rgba(240, 249, 255, 0.4);
 }
 
-tbody tr:hover{
-    background:#EFE3D5;
+tbody tr:hover {
+    background: rgba(240, 249, 255, 0.8);
 }
 
-.project-image{
-    width:90px;
-    height:60px;
-    object-fit:cover;
-    border-radius:8px;
-    border:2px solid #D8C3A5;
+.project-image {
+    width: 90px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(184, 224, 242, 0.8);
 }
 
 /* =========================
     ACTION BUTTON
 ========================= */
-
 .btn-edit,
-.btn-delete{
-    border:none;
-    padding:9px 12px;
-    border-radius:8px;
-    cursor:pointer;
-    color:white;
-    transition:.3s;
+.btn-delete {
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    transition: .3s;
+    font-size: 13px;
 }
 
-.btn-edit{
-    background:#A47551;
+.btn-edit {
+    background: #4682B4;
 }
 
-.btn-edit:hover{
-    background:#8B5E3C;
+.btn-edit:hover {
+    background: #1e90ff;
 }
 
-.btn-delete{
-    background:#8C5A46;
+.btn-delete {
+    background: #ef4444; /* Merah soft untuk aksi hapus (standar UX) */
 }
 
-.btn-delete:hover{
-    background:#6F3E2E;
+.btn-delete:hover {
+    background: #dc2626;
 }

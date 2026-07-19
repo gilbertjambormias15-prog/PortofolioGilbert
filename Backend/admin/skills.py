@@ -1,190 +1,63 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, request, jsonify
 from model import Database
 
-skills_bp = Blueprint("skills", __name__)
+skills_bp = Blueprint('skills', __name__)
 
-# ==========================================
-# GET ALL SKILLS
-# ==========================================
-@skills_bp.route("/admin/skills", methods=["GET"])
+@skills_bp.route('/skills', methods=['GET'])
 def get_skills():
-
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-        SELECT *
-        FROM skills
-        ORDER BY id ASC
-        """
-
-        result = db.execute_query(
-            query,
-            fetch=True
-        )
-
-        return jsonify(result)
-
+        data = db.execute_query("SELECT * FROM skills WHERE user_id = 1 ORDER BY id DESC", fetch=True)
+        return jsonify(data if data else [])
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "status": "error",
-            "message": str(e)
-        }),500
-
-
-# ==========================================
-# GET SKILL BY ID
-# ==========================================
-@skills_bp.route("/admin/skills/<int:id>", methods=["GET"])
+@skills_bp.route('/skills/<int:id>', methods=['GET'])
 def get_skill(id):
-
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-        SELECT *
-        FROM skills
-        WHERE id=%s
-        """
-
-        result = db.execute_query(
-            query,
-            (id,),
-            fetch=True
-        )
-
-        if len(result) == 0:
-
-            return jsonify({
-                "status":"error",
-                "message":"Skill tidak ditemukan"
-            }),404
-
-        return jsonify(result[0])
-
+        data = db.execute_query("SELECT * FROM skills WHERE id = %s", params=(id,), fetch=True)
+        return jsonify(data[0] if data else {})
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "status":"error",
-            "message":str(e)
-        }),500
-
-
-# ==========================================
-# CREATE SKILL
-# ==========================================
-@skills_bp.route("/admin/skills", methods=["POST"])
+@skills_bp.route('/skills', methods=['POST'])
 def create_skill():
-
+    data = request.json
+    db = Database()
     try:
-
-        data = request.get_json()
-
-        db = Database()
-
-        query = """
-        INSERT INTO skills
-        (
-            nama_skill,
-            level_skill
-        )
-        VALUES(%s,%s)
-        """
-
-        db.execute_query(
-            query,
-            (
-                data["nama_skill"],
-                data["level_skill"]
-            )
-        )
-
-        return jsonify({
-            "status":"success",
-            "message":"Skill berhasil ditambahkan"
-        })
-
+        query = "INSERT INTO skills (user_id, nama_skill, level_skill) VALUES (1, %s, %s)"
+        db.execute_query(query, params=(data.get('nama_skill'), data.get('level_skill')))
+        return jsonify({"success": True, "message": "Skill berhasil ditambahkan"}), 201
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "status":"error",
-            "message":str(e)
-        }),500
-
-
-# ==========================================
-# UPDATE SKILL
-# ==========================================
-@skills_bp.route("/admin/skills/<int:id>", methods=["PUT"])
+@skills_bp.route('/skills/<int:id>', methods=['PUT'])
 def update_skill(id):
-
+    data = request.json
+    db = Database()
     try:
-
-        data = request.get_json()
-
-        db = Database()
-
-        query = """
-        UPDATE skills
-        SET
-            nama_skill=%s,
-            level_skill=%s
-        WHERE id=%s
-        """
-
-        db.execute_query(
-            query,
-            (
-                data["nama_skill"],
-                data["level_skill"],
-                id
-            )
-        )
-
-        return jsonify({
-            "status":"success",
-            "message":"Skill berhasil diupdate"
-        })
-
+        query = "UPDATE skills SET nama_skill = %s, level_skill = %s WHERE id = %s"
+        db.execute_query(query, params=(data.get('nama_skill'), data.get('level_skill'), id))
+        return jsonify({"success": True, "message": "Skill berhasil diperbarui"})
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "status":"error",
-            "message":str(e)
-        }),500
-
-
-# ==========================================
-# DELETE SKILL
-# ==========================================
-@skills_bp.route("/admin/skills/<int:id>", methods=["DELETE"])
+@skills_bp.route('/skills/<int:id>', methods=['DELETE'])
 def delete_skill(id):
-
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-        DELETE FROM skills
-        WHERE id=%s
-        """
-
-        db.execute_query(
-            query,
-            (id,)
-        )
-
-        return jsonify({
-            "status":"success",
-            "message":"Skill berhasil dihapus"
-        })
-
+        db.execute_query("DELETE FROM skills WHERE id = %s", params=(id,))
+        return jsonify({"success": True, "message": "Skill berhasil dihapus"})
     except Exception as e:
-
-        return jsonify({
-            "status":"error",
-            "message":str(e)
-        }),500
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()

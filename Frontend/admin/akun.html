@@ -1,323 +1,173 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Admin - Gilbert</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Pastikan path CSS sesuai dengan struktur folder kamu -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/akun.css">
 
-<title>Akun Admin</title>
-
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/akun.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- ================= SIDEBAR ================= -->
-
-<div class="sidebar">
-
-<div class="logo">
-
-<h1>.iven</h1>
-
-<span>Admin Panel</span>
-
-</div>
-
-<ul>
-
-<li>
-
-<a href="dashboard.html">
-
-<i class="fa-solid fa-house"></i>
-
-Dashboard
-
-</a>
-
-</li>
-
-<li>
-
-<a href="experience.html">
-
-<i class="fa-solid fa-briefcase"></i>
-
-Experience
-
-</a>
-
-</li>
-
-<li>
-
-<a href="projects.html">
-
-<i class="fa-solid fa-folder"></i>
-
-Projects
-
-</a>
-
-</li>
-
-<li>
-
-<a href="skills.html">
-
-<i class="fa-solid fa-code"></i>
-
-Skills
-
-</a>
-
-</li>
-
-<li class="active">
-
-<a href="akun.html">
-
-<i class="fa-solid fa-user"></i>
-
-Akun
-
-</a>
-
-</li>
-
-<li>
-
-<a href="login.html" id="logoutBtn">
-
-<i class="fa-solid fa-right-from-bracket"></i>
-
-Logout
-
-</a>
-
-</li>
-
-</ul>
-
-</div>
-
-<!-- ================= MAIN ================= -->
-
-<div class="main">
-
-<div class="card">
-
-<h2>Data Diri</h2>
-
-<form id="profileForm">
-
-<div class="grid">
-
-<div class="form-group">
-
-<label>Nama Lengkap</label>
-
-<input
-type="text"
-id="nama">
-
-</div>
-
-<div class="form-group">
-
-<label>Nama Panggilan</label>
-
-<input
-type="text"
-id="nama_panggilan">
-
-</div>
-
-<div class="form-group">
-
-<label>Email</label>
-
-<input
-type="email"
-id="email">
-
-</div>
-
-<div class="form-group">
-
-<label>Telepon</label>
-
-<input
-type="text"
-id="telepon">
-
-</div>
-
-<div class="form-group">
-
-<label>Tempat Lahir</label>
-
-<input
-type="text"
-id="tempat_lahir">
-
-</div>
-
-<div class="form-group">
-
-<label>Tanggal Lahir</label>
-
-<input
-type="date"
-id="tanggal_lahir">
-
-</div>
-
-<div class="form-group">
-
-<label>Universitas</label>
-
-<input
-type="text"
-id="universitas">
-
-</div>
-
-<div class="form-group">
-
-<label>Fakultas</label>
-
-<input
-type="text"
-id="fakultas">
-
-</div>
-
-<div class="form-group">
-
-<label>Program Studi</label>
-
-<input
-type="text"
-id="program_studi">
-
-</div>
-
-<div class="form-group">
-
-<label>Semester</label>
-
-<input
-type="text"
-id="semester">
-
-</div>
-
-</div>
-
-<div class="form-group">
-
-<label>Alamat</label>
-
-<input
-type="text"
-id="alamat">
-
-</div>
-
-<div class="form-group">
-
-<label>Deskripsi</label>
-
-<textarea
-id="deskripsi"
-rows="6"></textarea>
-
-</div>
-
-<div class="form-group">
-
-<label>Foto Profil (URL Cloudinary)</label>
-
-<input
-type="text"
-id="foto">
-
-</div>
-
-<div class="form-group">
-
-<img
-id="preview"
-src=""
-style="width:180px;border-radius:12px;display:none;">
-
-</div>
-
-<div class="button-group">
-
-<button type="submit">
-
-<i class="fa-solid fa-floppy-disk"></i>
-
-Simpan
-
-</button>
-
-<button
-type="reset"
-class="cancel">
-
-Reset
-
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-<script src="js/api.js"></script>
-<script src="js/akun.js"></script>
-
-<script>
-
-const foto=document.getElementById("foto");
-
-const preview=document.getElementById("preview");
-
-foto.addEventListener("input",()=>{
-
-if(foto.value!=""){
-
-preview.src=foto.value;
-
-preview.style.display="block";
-
-}
-
-else{
-
-preview.style.display="none";
-
-}
-
-});
-
-</script>
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Gilbert</h1>
+            <span>Admin Panel</span>
+        </div>
+        <ul>
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="experience.html"><i class="fa-solid fa-briefcase"></i> Experience</a></li>
+            <li><a href="projects.html"><i class="fa-solid fa-folder"></i> Projects</a></li>
+            <li><a href="skills.html"><i class="fa-solid fa-code"></i> Skills</a></li>
+            <li class="active"><a href="akun.html"><i class="fa-solid fa-user"></i> Akun</a></li>
+            <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+        <div class="card">
+            <h2>Data Diri</h2>
+            
+            <form id="profileForm">
+                <div class="experience-grid">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="nama_lengkap" name="nama_lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Panggilan</label>
+                        <input type="text" id="nama_panggilan" name="nama_panggilan">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telepon</label>
+                        <input type="text" id="telepon" name="telepon">
+                    </div>
+                    <div class="form-group">
+                        <label>Tempat Lahir</label>
+                        <input type="text" id="tempat_lahir" name="tempat_lahir">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Lahir</label>
+                        <input type="date" id="tanggal_lahir" name="tanggal_lahir">
+                    </div>
+                    <div class="form-group">
+                        <label>Universitas</label>
+                        <input type="text" id="universitas" name="universitas">
+                    </div>
+                    <div class="form-group">
+                        <label>Fakultas</label>
+                        <input type="text" id="fakultas" name="fakultas">
+                    </div>
+                    <div class="form-group">
+                        <label>Program Studi</label>
+                        <!-- Disesuaikan dengan nama kolom di database: 'prodi' -->
+                        <input type="text" id="prodi" name="prodi">
+                    </div>
+                    <div class="form-group">
+                        <label>Semester</label>
+                        <input type="text" id="semester" name="semester">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea id="alamat" name="alamat" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi Singkat</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Foto Profil (URL Cloudinary)</label>
+                    <!-- Disesuaikan dengan nama kolom di database: 'foto_url' -->
+                    <input type="text" id="foto_url" name="foto_url" placeholder="https://res.cloudinary.com/...">
+                </div>
+
+                <div class="form-group">
+                    <label>Preview Foto:</label>
+                    <img id="preview" src="" alt="Preview Foto" style="width:180px; border-radius:12px; display:none; border: 2px solid #b8e0f2; margin-top: 10px;">
+                </div>
+
+                <div class="experience-button">
+                    <button type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                    </button>
+                    <button type="reset" class="reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/akun.js"></script>
+
+    <script>
+        // 1. Script untuk preview foto secara real-time
+        const fotoInput = document.getElementById("foto_url");
+        const previewImg = document.getElementById("preview");
+
+        fotoInput.addEventListener("input", () => {
+            if (fotoInput.value.trim() !== "") {
+                previewImg.src = fotoInput.value;
+                previewImg.style.display = "block";
+            } else {
+                previewImg.style.display = "none";
+                previewImg.src = "";
+            }
+        });
+
+        // 2. Script untuk memuat data dari database saat halaman dibuka
+        document.addEventListener("DOMContentLoaded", loadProfileData);
+
+        async function loadProfileData() {
+            try {
+                // Pastikan di backend ada route GET /api/profile
+                const response = await fetch('/api/profile');
+                const data = await response.json();
+
+                if (data && !data.error) {
+                    // Isi form dengan data dari database
+                    document.getElementById('nama_lengkap').value = data.nama_lengkap || '';
+                    document.getElementById('nama_panggilan').value = data.nama_panggilan || '';
+                    document.getElementById('email').value = data.email || '';
+                    document.getElementById('telepon').value = data.telepon || '';
+                    document.getElementById('tempat_lahir').value = data.tempat_lahir || '';
+                    document.getElementById('tanggal_lahir').value = data.tanggal_lahir || '';
+                    document.getElementById('universitas').value = data.universitas || '';
+                    document.getElementById('fakultas').value = data.fakultas || '';
+                    document.getElementById('prodi').value = data.prodi || '';
+                    document.getElementById('semester').value = data.semester || '';
+                    document.getElementById('alamat').value = data.alamat || '';
+                    document.getElementById('deskripsi').value = data.deskripsi || '';
+                    document.getElementById('foto_url').value = data.foto_url || '';
+
+                    // Tampilkan preview foto jika ada
+                    if (data.foto_url) {
+                        previewImg.src = data.foto_url;
+                        previewImg.style.display = "block";
+                    }
+                }
+            } catch (error) {
+                console.error("Gagal memuat data profil:", error);
+            }
+        }
+    </script>
 
 </body>
 </html>

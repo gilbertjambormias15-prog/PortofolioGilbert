@@ -1,199 +1,138 @@
 // ===============================
 // API URL
 // ===============================
-
-const API = API_URL + "/akun";
+const API_ENDPOINT = "/api/profile"; 
 
 let profileId = null;
 
 // ===============================
-// LOAD DATA
+// LOAD DATA SAAT HALAMAN DIBUKA
 // ===============================
-
-window.onload = function () {
-
-    loadProfile();
-
-};
+document.addEventListener("DOMContentLoaded", loadProfile);
 
 // ===============================
-// AMBIL DATA PROFILE
+// AMBIL DATA PROFILE DARI DATABASE
 // ===============================
-
-async function loadProfile(){
-
-    try{
-
-        const response = await fetch(API);
-
+async function loadProfile() {
+    try {
+        const response = await fetch(API_ENDPOINT);
         const data = await response.json();
 
-        console.log(data);
+        console.log("Data Profile dari API:", data);
 
-        if(!data) return;
+        const profile = Array.isArray(data) ? data[0] : data;
 
-        profileId = data.id;
-
-        document.getElementById("nama").value = data.nama || "";
-
-        document.getElementById("nama_panggilan").value = data.nama_panggilan || "";
-
-        document.getElementById("email").value = data.email || "";
-
-        document.getElementById("telepon").value = data.telepon || "";
-
-        document.getElementById("alamat").value = data.alamat || "";
-
-        document.getElementById("deskripsi").value = data.deskripsi || "";
-
-        document.getElementById("foto").value = data.foto || "";
-
-        document.getElementById("tempat_lahir").value = data.tempat_lahir || "";
-
-        document.getElementById("tanggal_lahir").value = data.tanggal_lahir || "";
-
-        document.getElementById("universitas").value = data.universitas || "";
-
-        document.getElementById("fakultas").value = data.fakultas || "";
-
-        document.getElementById("program_studi").value = data.program_studi || "";
-
-        document.getElementById("semester").value = data.semester || "";
-
-        if(data.foto){
-
-            document.getElementById("preview").src = data.foto;
-
-            document.getElementById("preview").style.display = "block";
-
+        if (!profile || data.error) {
+            console.warn("⚠️ Data profile tidak ditemukan");
+            return;
         }
 
+        profileId = profile.id;
+
+        // Isi form dengan data dari database
+        document.getElementById("nama_lengkap").value = profile.nama_lengkap || "";
+        document.getElementById("nama_panggilan").value = profile.nama_panggilan || "";
+        document.getElementById("email").value = profile.email || "";
+        document.getElementById("telepon").value = profile.telepon || "";
+        document.getElementById("tempat_lahir").value = profile.tempat_lahir || "";
+        document.getElementById("tanggal_lahir").value = profile.tanggal_lahir || "";
+        document.getElementById("universitas").value = profile.universitas || "";
+        document.getElementById("fakultas").value = profile.fakultas || "";
+        document.getElementById("prodi").value = profile.prodi || "";
+        document.getElementById("semester").value = profile.semester || "";
+        document.getElementById("alamat").value = profile.alamat || "";
+        document.getElementById("deskripsi").value = profile.deskripsi || "";
+        document.getElementById("foto_url").value = profile.foto_url || "";
+
+        // Tampilkan preview foto
+        const previewImg = document.getElementById("preview");
+        if (profile.foto_url && previewImg) {
+            previewImg.src = profile.foto_url;
+            previewImg.style.display = "block";
+        }
+
+    } catch (error) {
+        console.error("❌ Error loading profile:", error);
     }
-
-    catch(error){
-
-        console.log(error);
-
-    }
-
 }
 
 // ===============================
-// SIMPAN DATA
+// SIMPAN / UPDATE DATA
 // ===============================
-
-document.getElementById("profileForm").addEventListener("submit", async function(e){
-
+document.getElementById("profileForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
+    const submitBtn = this.querySelector("button[type='submit']");
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+    submitBtn.disabled = true;
+
     const body = {
-
-        nama : document.getElementById("nama").value,
-
-        nama_panggilan : document.getElementById("nama_panggilan").value,
-
-        email : document.getElementById("email").value,
-
-        telepon : document.getElementById("telepon").value,
-
-        alamat : document.getElementById("alamat").value,
-
-        deskripsi : document.getElementById("deskripsi").value,
-
-        foto : document.getElementById("foto").value,
-
-        tempat_lahir : document.getElementById("tempat_lahir").value,
-
-        tanggal_lahir : document.getElementById("tanggal_lahir").value,
-
-        universitas : document.getElementById("universitas").value,
-
-        fakultas : document.getElementById("fakultas").value,
-
-        program_studi : document.getElementById("program_studi").value,
-
-        semester : document.getElementById("semester").value
-
+        nama_lengkap: document.getElementById("nama_lengkap").value,
+        nama_panggilan: document.getElementById("nama_panggilan").value,
+        email: document.getElementById("email").value,
+        telepon: document.getElementById("telepon").value,
+        tempat_lahir: document.getElementById("tempat_lahir").value,
+        tanggal_lahir: document.getElementById("tanggal_lahir").value,
+        universitas: document.getElementById("universitas").value,
+        fakultas: document.getElementById("fakultas").value,
+        prodi: document.getElementById("prodi").value,
+        semester: document.getElementById("semester").value,
+        alamat: document.getElementById("alamat").value,
+        deskripsi: document.getElementById("deskripsi").value,
+        foto_url: document.getElementById("foto_url").value
     };
 
-    try{
-
+    try {
         let response;
 
-        // ===========================
-        // UPDATE
-        // ===========================
-
-        if(profileId){
-
-            response = await fetch(API + "/" + profileId,{
-
-                method:"PUT",
-
-                headers:{
-
-                    "Content-Type":"application/json"
-
-                },
-
-                body:JSON.stringify(body)
-
+        if (profileId) {
+            response = await fetch(`${API_ENDPOINT}/${profileId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
             });
-
-        }
-
-        // ===========================
-        // INSERT
-        // ===========================
-
-        else{
-
-            response = await fetch(API,{
-
-                method:"POST",
-
-                headers:{
-
-                    "Content-Type":"application/json"
-
-                },
-
-                body:JSON.stringify(body)
-
+        } else {
+            response = await fetch(API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
             });
-
         }
 
         const result = await response.json();
 
-        alert(result.message);
+        if (response.ok && result.success) {
+            alert("✅ Data profil berhasil diperbarui!");
+            loadProfile();
+        } else {
+            alert("❌ Gagal menyimpan: " + (result.error || "Cek console browser"));
+        }
 
-        loadProfile();
-
-    }
-
-    catch(error){
-
-        console.log(error);
-
+    } catch (error) {
+        console.error("❌ Error saving profile:", error);
         alert("Gagal menyimpan data.");
-
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
     }
-
 });
 
 // ===============================
-// PREVIEW FOTO
+// PREVIEW FOTO REAL-TIME
 // ===============================
+const fotoInput = document.getElementById("foto_url");
+const previewImg = document.getElementById("preview");
 
-document.getElementById("foto").addEventListener("keyup",function(){
-
-    if(this.value!=""){
-
-        document.getElementById("preview").src=this.value;
-
-        document.getElementById("preview").style.display="block";
-
-    }
-
-});
+if (fotoInput && previewImg) {
+    fotoInput.addEventListener("input", function () {
+        if (this.value.trim() !== "") {
+            previewImg.src = this.value;
+            previewImg.style.display = "block";
+        } else {
+            previewImg.style.display = "none";
+            previewImg.src = "";
+        }
+    });
+}

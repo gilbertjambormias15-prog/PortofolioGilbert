@@ -5,18 +5,18 @@ window.addEventListener("DOMContentLoaded", () => {
     contactForm();
 });
 
-/* =========================
-LOAD DATA DARI FLASK API
-========================= */
-
 async function loadPortfolio() {
-
     try {
-
+        console.log("Mengambil data dari API...");
         const response = await fetch("/api/portfolio");
         const data = await response.json();
+        
+        console.log("✅ DATA DITERIMA:", data); // Cek di Console (F12)
 
-        console.log("DATA API :", data);
+        if (data.error) {
+            console.error("Error dari API:", data.error);
+            return;
+        }
 
         tampilHero(data.profile);
         tampilAbout(data.profile);
@@ -25,255 +25,87 @@ async function loadPortfolio() {
         tampilProjects(data.projects);
 
     } catch (error) {
-
-        console.error(error);
-
+        console.error("❌ Gagal memuat data:", error);
     }
-
 }
-
-/* =========================
-HERO
-========================= */
 
 function tampilHero(profile) {
-
     document.getElementById("hero-content").innerHTML = `
-        <h1>
-            Hi, I'm
-            <span style="color:#A67C52">
-                ${profile.nama}
-            </span>
-        </h1>
-
-        <p>${profile.deskripsi}</p>
+        <h1>Hi, I'm <span style="color: #1e90ff !important;">${profile.nama || 'Gilbert'}</span></h1>
+        <p>${profile.deskripsi || 'Mahasiswa yang passionate di bidang teknologi dan seni.'}</p>
     `;
-
-    document.getElementById("profile-photo").src = profile.foto;
-
+    document.getElementById("profile-photo").src = profile.foto || 'https://via.placeholder.com/350';
 }
-
-/* =========================
-ABOUT
-========================= */
 
 function tampilAbout(profile) {
-
-    document.getElementById("about-content").innerHTML = `
-
-        <h2>${profile.nama}</h2>
-
-        <br>
-
-        <p>${profile.deskripsi}</p>
-
-        <br>
-
-        <p><strong>Email :</strong> ${profile.email}</p>
-
-        <p><strong>Telepon :</strong> ${profile.telepon}</p>
-
-        <p><strong>Alamat :</strong> ${profile.alamat}</p>
-
-    `;
-
+    document.getElementById("about-photo").src = profile.foto || 'https://via.placeholder.com/350';
+    document.getElementById("about-name").textContent = profile.nama || 'Gilbert Jambormias';
+    document.getElementById("about-desc").textContent = profile.deskripsi || 'Deskripsi tidak tersedia.';
+    document.getElementById("about-email").textContent = profile.email || '-';
+    document.getElementById("about-phone").textContent = profile.telepon || '-';
+    document.getElementById("about-address").textContent = profile.alamat || '-';
+    
+    const pendidikan = `${profile.universitas || 'Universitas'} - ${profile.program_studi || 'Prodi'} (Semester ${profile.semester || '-'})`;
+    document.getElementById("about-education").textContent = pendidikan;
 }
-
-/* =========================
-SKILLS
-========================= */
 
 function tampilSkills(skills) {
-
-    document.getElementById("skills-container").innerHTML = skills.map(skill => `
-
+    const container = document.getElementById("skills-container");
+    if (!skills || skills.length === 0) {
+        container.innerHTML = "<p>Belum ada data skill.</p>";
+        return;
+    }
+    container.innerHTML = skills.map(skill => `
         <div class="card">
-
-            <h3>${skill.nama_skill}</h3>
-
-            <p>${skill.level_skill}</p>
-
+            <h3><i class="${skill.icon_class || 'fas fa-code'}"></i> ${skill.nama_skill}</h3>
+            <p>Level: ${skill.level_skill}%</p>
         </div>
-
     `).join("");
-
 }
-
-/* =========================
-EXPERIENCE
-========================= */
 
 function tampilExperiences(experiences) {
-
-    document.getElementById("experiences-container").innerHTML = experiences.map(exp => `
-
+    const container = document.getElementById("experiences-container");
+    if (!experiences || experiences.length === 0) {
+        container.innerHTML = "<p>Belum ada pengalaman.</p>";
+        return;
+    }
+    container.innerHTML = experiences.map(exp => `
         <div class="card">
-
             <h2>${exp.posisi}</h2>
-
             <h4>${exp.perusahaan}</h4>
-
             <br>
-
-            <small>
-
-                ${formatTanggal(exp.tanggal_mulai)}
-
-                -
-
-                ${formatTanggal(exp.tanggal_selesai)}
-
-            </small>
-
+            <small><i class="fas fa-calendar"></i> ${exp.durasi}</small>
             <br><br>
-
             <p>${exp.deskripsi}</p>
-
         </div>
-
     `).join("");
-
 }
-
-/* =========================
-PROJECT
-========================= */
 
 function tampilProjects(projects) {
-
-    document.getElementById("projects-container").innerHTML = projects.map(project => `
-
+    const container = document.getElementById("projects-container");
+    if (!container) return; // Mencegah error jika tidak di halaman utama
+    
+    if (!projects || projects.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>Belum ada proyek.</p>";
+        return;
+    }
+    
+    container.innerHTML = projects.map(project => {
+        const imgUrl = project.gambar_url && project.gambar_url.trim() !== "" 
+            ? project.gambar_url 
+            : "https://via.placeholder.com/400x220/4682B4/FFFFFF?text=" + encodeURIComponent(project.judul || "Project");
+        
+        return `
         <div class="card">
-
-            <img
-                src="${project.gambar}"
-                alt="${project.nama_proyek}"
-            >
-
-            <h3>
-
-                ${project.nama_proyek}
-
-            </h3>
-
+            <img src="${imgUrl}" alt="${project.judul}" onerror="this.src='https://via.placeholder.com/400x220/4682B4/FFFFFF?text=Error'">
+            <h3>${project.judul}</h3>
             <br>
-
-            <p>
-
-                ${project.deskripsi}
-
-            </p>
-
+            <p>${project.deskripsi}</p>
             <br>
-
-            <a
-                href="${project.github_link}"
-                target="_blank">
-
-                Github
-
-            </a>
-
-            &nbsp;
-
-            <a
-                href="${project.demo_link}"
-                target="_blank">
-
-                Demo
-
-            </a>
-
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                ${project.link_project ? `<a href="${project.link_project}" target="_blank" class="btn" style="padding: 8px 15px; font-size: 14px; text-decoration: none;">GitHub</a>` : ''}
+                ${project.demo_link ? `<a href="${project.demo_link}" target="_blank" class="btn" style="padding: 8px 15px; font-size: 14px; background: #1e90ff; text-decoration: none;">Live Demo</a>` : ''}
+            </div>
         </div>
-
-    `).join("");
-
-}
-
-/* =========================
-FORMAT TANGGAL
-========================= */
-
-function formatTanggal(tanggal) {
-
-    if (!tanggal) return "Sekarang";
-
-    return new Date(tanggal).toLocaleDateString("id-ID", {
-
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-
-    });
-
-}
-
-/* =========================
-NAVBAR
-========================= */
-
-function navbarEffect() {
-
-    const navbar = document.querySelector(".navbar");
-
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 80) {
-
-            navbar.style.background = "#5A4030";
-
-        } else {
-
-            navbar.style.background = "rgba(245,239,230,.95)";
-
-        }
-
-    });
-
-}
-
-/* =========================
-SMOOTH SCROLL
-========================= */
-
-function smoothScroll() {
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-
-        anchor.addEventListener("click", function (e) {
-
-            e.preventDefault();
-
-            document.querySelector(this.getAttribute("href")).scrollIntoView({
-
-                behavior: "smooth"
-
-            });
-
-        });
-
-    });
-
-}
-
-/* =========================
-CONTACT
-========================= */
-
-function contactForm() {
-
-    const form = document.getElementById("contactForm");
-
-    if (!form) return;
-
-    form.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        alert("Pesan berhasil dikirim!");
-
-        form.reset();
-
-    });
-
+    `}).join("");
 }

@@ -1,75 +1,39 @@
 from flask import Blueprint, request, jsonify
-import traceback
 import cloudinary
 import cloudinary.uploader
 from config import Config
 
-upload_bp = Blueprint("upload", __name__)
+# Buat Blueprint
+upload_bp = Blueprint('upload', __name__)
 
-# ==========================
-# KONFIGURASI CLOUDINARY
-# ==========================
+# Konfigurasi Cloudinary
 cloudinary.config(
     cloud_name=Config.CLOUDINARY_CLOUD_NAME,
     api_key=Config.CLOUDINARY_API_KEY,
-    api_secret=Config.CLOUDINARY_API_SECRET,
-    secure=True
+    api_secret=Config.CLOUDINARY_API_SECRET
 )
 
-# ==========================
-# UPLOAD IMAGE
-# ==========================
-@upload_bp.route("/upload", methods=["POST"])
+@upload_bp.route('/upload', methods=['POST'])
 def upload_image():
+    # 1. Cek apakah ada file dengan key "file"
+    if 'file' not in request.files:
+        return jsonify({"error": "Tidak ada file yang diupload"}), 400
+    
+    file = request.files['file']
+    
+    # 2. Cek apakah file memiliki nama
+    if file.filename == '':
+        return jsonify({"error": "Nama file kosong"}), 400
 
     try:
-
-        # cek apakah file dikirim
-        if "image" not in request.files:
-            return jsonify({
-                "success": False,
-                "message": "File image tidak ditemukan"
-            }), 400
-
-        image = request.files["image"]
-
-        # cek file kosong
-        if image.filename == "":
-            return jsonify({
-                "success": False,
-                "message": "Belum memilih gambar"
-            }), 400
-
-        # upload ke cloudinary
-        result = cloudinary.uploader.upload(
-            image,
-            folder="portfolio"
-        )
-
+        # 3. Upload ke Cloudinary
+        upload_result = cloudinary.uploader.upload(file)
+        
+        # 4. Kembalikan URL gambar yang berhasil diupload
         return jsonify({
             "success": True,
-            "url": result["secure_url"],
-            "public_id": result["public_id"]
-        }), 200
-
+            "url": upload_result['secure_url']
+        })
     except Exception as e:
-
-        traceback.print_exc()
-
-        return jsonify({
-            "success": False,
-            "message": str(e)
-        }), 500
-
-
-# ==========================
-# TEST CLOUDINARY
-# ==========================
-@upload_bp.route("/test-upload", methods=["GET"])
-def test_upload():
-
-    return jsonify({
-        "cloud_name": Config.CLOUDINARY_CLOUD_NAME,
-        "api_key": Config.CLOUDINARY_API_KEY,
-        "api_secret": Config.CLOUDINARY_API_SECRET[:5] + "*****"
-    })
+        print(f"Cloudinary Error: {e}")
+        return jsonify({"error": str(e)}), 500

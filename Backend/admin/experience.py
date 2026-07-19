@@ -1,211 +1,69 @@
 from flask import Blueprint, request, jsonify
 from model import Database
 
-experience_bp = Blueprint("experience", __name__)
+experience_bp = Blueprint('experience', __name__)
 
-
-# =====================================================
-# GET ALL EXPERIENCE
-# =====================================================
-
-@experience_bp.route("/admin/experience", methods=["GET"])
-def get_experience():
-
+# GET ALL
+@experience_bp.route('/experiences', methods=['GET'])
+def get_experiences():
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-            SELECT
-                id,
-                periode,
-                jabatan,
-                perusahaan,
-                deskripsi
-            FROM experiences
-            ORDER BY id DESC
-        """
-
-        data = db.execute_query(query, fetch=True)
-
-        return jsonify(data), 200
-
+        data = db.execute_query("SELECT * FROM experiences WHERE user_id = 1 ORDER BY id DESC", fetch=True)
+        return jsonify(data if data else [])
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "error": str(e)
-        }), 500
-
-
-# =====================================================
 # GET BY ID
-# =====================================================
-
-@experience_bp.route("/admin/experience/<int:id>", methods=["GET"])
-def get_one_experience(id):
-
+@experience_bp.route('/experiences/<int:id>', methods=['GET'])
+def get_experience(id):
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-            SELECT
-                id,
-                periode,
-                jabatan,
-                perusahaan,
-                deskripsi
-            FROM experiences
-            WHERE id=%s
-        """
-
-        data = db.execute_query(query, (id,), fetch=True)
-
-        if not data:
-
-            return jsonify({
-                "error": "Data tidak ditemukan"
-            }), 404
-
-        return jsonify(data[0]), 200
-
+        data = db.execute_query("SELECT * FROM experiences WHERE id = %s", params=(id,), fetch=True)
+        return jsonify(data[0] if data else {})
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "error": str(e)
-        }), 500
-
-
-# =====================================================
-# INSERT
-# =====================================================
-
-@experience_bp.route("/admin/experience", methods=["POST"])
-def insert_experience():
-
+# POST (CREATE)
+@experience_bp.route('/experiences', methods=['POST'])
+def create_experience():
+    data = request.json
+    db = Database()
     try:
-
-        body = request.get_json()
-
-        periode = body.get("periode")
-        jabatan = body.get("jabatan")
-        perusahaan = body.get("perusahaan")
-        deskripsi = body.get("deskripsi")
-
-        db = Database()
-
-        query = """
-            INSERT INTO experiences
-            (
-                periode,
-                jabatan,
-                perusahaan,
-                deskripsi
-            )
-            VALUES
-            (
-                %s,
-                %s,
-                %s,
-                %s
-            )
-        """
-
-        db.execute_query(
-            query,
-            (
-                periode,
-                jabatan,
-                perusahaan,
-                deskripsi
-            )
-        )
-
-        return jsonify({
-            "message": "Berhasil ditambahkan"
-        }), 201
-
+        query = """INSERT INTO experiences (user_id, posisi, perusahaan, durasi, deskripsi) 
+                   VALUES (1, %s, %s, %s, %s)"""
+        db.execute_query(query, params=(data.get('posisi'), data.get('perusahaan'), data.get('durasi'), data.get('deskripsi')))
+        return jsonify({"success": True, "message": "Data berhasil ditambahkan"}), 201
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "error": str(e)
-        }), 500
-
-
-# =====================================================
-# UPDATE
-# =====================================================
-
-@experience_bp.route("/admin/experience/<int:id>", methods=["PUT"])
+# PUT (UPDATE)
+@experience_bp.route('/experiences/<int:id>', methods=['PUT'])
 def update_experience(id):
-
+    data = request.json
+    db = Database()
     try:
-
-        body = request.get_json()
-
-        periode = body.get("periode")
-        jabatan = body.get("jabatan")
-        perusahaan = body.get("perusahaan")
-        deskripsi = body.get("deskripsi")
-
-        db = Database()
-
-        query = """
-            UPDATE experiences
-            SET
-                periode=%s,
-                jabatan=%s,
-                perusahaan=%s,
-                deskripsi=%s
-            WHERE id=%s
-        """
-
-        db.execute_query(
-            query,
-            (
-                periode,
-                jabatan,
-                perusahaan,
-                deskripsi,
-                id
-            )
-        )
-
-        return jsonify({
-            "message": "Berhasil diupdate"
-        }), 200
-
+        query = """UPDATE experiences SET posisi = %s, perusahaan = %s, durasi = %s, deskripsi = %s WHERE id = %s"""
+        db.execute_query(query, params=(data.get('posisi'), data.get('perusahaan'), data.get('durasi'), data.get('deskripsi'), id))
+        return jsonify({"success": True, "message": "Data berhasil diperbarui"})
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
-        return jsonify({
-            "error": str(e)
-        }), 500
-
-
-# =====================================================
 # DELETE
-# =====================================================
-
-@experience_bp.route("/admin/experience/<int:id>", methods=["DELETE"])
+@experience_bp.route('/experiences/<int:id>', methods=['DELETE'])
 def delete_experience(id):
-
+    db = Database()
     try:
-
-        db = Database()
-
-        query = """
-            DELETE FROM experiences
-            WHERE id=%s
-        """
-
-        db.execute_query(query, (id,))
-
-        return jsonify({
-            "message": "Berhasil dihapus"
-        }), 200
-
+        db.execute_query("DELETE FROM experiences WHERE id = %s", params=(id,))
+        return jsonify({"success": True, "message": "Data berhasil dihapus"})
     except Exception as e:
-
-        return jsonify({
-            "error": str(e)
-        }), 500
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
