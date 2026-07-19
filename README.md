@@ -1,7 +1,9 @@
-# Portofolio
+# PortofolioGilbert
+10e890020c46532c7ebf362b07d7261a5671ebd6
+
 Demo Lokal:
-http://127.0.0.1:5000
+http://10.40.4.129:5000
 
 Login Admin:
-Username: admin
-Password: admin123
+Username: gilbert
+password: gil123
